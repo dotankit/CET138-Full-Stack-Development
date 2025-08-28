@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML - Full Stack Development ePortfolio</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="css/styles.css" rel="stylesheet">
+    <style>
+        /* Dark mode overrides */
+        [data-theme="dark"] .bg-light {
+            background-color: var(--card-bg) !important;
+            color: var(--text-color);
+        }
+        
+        [data-theme="dark"] .tech-card {
+            background-color: var(--card-bg);
+            border-color: var(--border-color);
+        }
+        
+        .tech-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease, border-color 0.3s ease;
+            height: 100%;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            overflow: hidden;
+            background-color: var(--card-bg);
+            color: var(--text-color);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-gradient fixed-top" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;" aria-label="Main navigation">
+    <div class="container d-flex align-items-center">
+        <a class="navbar-brand fw-bold" href="index.html" aria-label="Home">
+            <i class="fas fa-code me-2" style="color: #ffd700;" aria-hidden="true"></i>
+    
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
+                    <a class="nav-link fw-bold" href="index.html" style="color:#fff !important;">
+                        <i class="fas fa-home me-1" style="color:#87ceeb;"></i> Home
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link fw-bold" href="fullstack.html" style="color:#fff !important;">
+                        <i class="fas fa-code me-1" style="color:#00ff9d;"></i> Full Stack
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link active fw-bold" href="html.html" style="color:#fff !important;">
+                        <i class="fab fa-html5 me-1" style="color:#e34c26;"></i> HTML
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link fw-bold" href="css.html" style="color:#fff !important;">
+                        <i class="fab fa-css3-alt me-1" style="color:#264de4;"></i> CSS
+                    </a>
+                </li>
+          <li class="nav-item">
+            <a class="nav-link fw-bold" href="bootstrap.html" style="color: #ffffff !important;">
+              <i class="fab fa-bootstrap me-1" style="color: #563d7c;"></i> Bootstrap
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link fw-bold" href="javascript.html" style="color: #ffffff !important;">
+              <i class="fab fa-js-square me-1" style="color: #f0db4f; font-size: 1.2em;"></i> JavaScript
+            </a>
+          </li>
+        </ul>
+        <button class="btn btn-outline-warning ms-3 fw-bold" id="themeToggle" aria-label="Toggle dark mode">
+                    <i class="fas fa-moon"></i>
+                </button>
+      </div>
+    </div>
+  </nav>
+
+    <main class="main-content">
+    <!-- Main Content -->
+    <div class="container mt-5 pt-5">
+        <!-- Hero Section -->
+        <div class="row align-items-center min-vh-100">
+            <div class="col-lg-6">
+                <h1 class="display-4 fw-bold mb-4">
+                    <i class="fab fa-html5 text-danger me-3"></i>HTML
+                </h1>
+                <p class="lead mb-4">HyperText Markup Language is the foundation of web development, providing structure and semantics to web content.</p>
+                <div class="d-flex gap-3 mb-4">
+                    <span class="badge bg-primary">Structure</span>
+                    <span class="badge bg-success">Semantics</span>
+                    <span class="badge bg-warning">Accessibility</span>
+                    <span class="badge bg-info">SEO</span>
+                </div>
+                <a href="#overview" class="btn btn-primary btn-lg">Learn HTML</a>
+            </div>
+            <div class="col-lg-6">
+                <div class="hero-image text-center">
+                    <i class="fab fa-html5 display-1 text-danger"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- HTML Overview -->
+        <section id="overview" class="py-5">
+            <div class="row">
+                <div class="col-12">
+                    <h2 class="text-center mb-5">What is HTML?</h2>
+                </div>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">
+                                <i class="fas fa-info-circle text-primary me-2"></i>Definition
+                            </h5>
+                            <p class="card-text">HTML (HyperText Markup Language) is the standard markup language for creating web pages. It describes the structure of web content using a system of elements and tags.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">
+                                <i class="fas fa-star text-warning me-2"></i>Importance
+                            </h5>
+                            <p class="card-text">HTML is essential because it provides the foundation for all web content, enables accessibility features, improves SEO, and creates semantic structure for better user experience.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- HTML Document Structure -->
+        <section class="py-5">
+            <div class="row">
+                <div class="col-12">
+                    <h3 class="text-center mb-4">HTML Document Structure</h3>
+                </div>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card h-100">
+                        <div class="card-body text-center">
+                            <i class="fas fa-heading fa-3x text-primary mb-3"></i>
+                            <h5 class="card-title">Header</h5>
+                            <p class="card-text">Contains metadata, title, and links to external resources like CSS and JavaScript files.</p>
+                            <div class="mt-3">
+                                <code>&lt;head&gt;</code>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100">
+                        <div class="card-body text-center">
+                            <i class="fas fa-file-alt fa-3x text-success mb-3"></i>
+                            <h5 class="card-title">Body</h5>
+                            <p class="card-text">Contains all the visible content that users see and interact with on the webpage.</p>
+                            <div class="mt-3">
+                                <code>&lt;body&gt;</code>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100">
+                        <div class="card-body text-center">
+                            <i class="fas fa-shoe-prints fa-3x text-warning mb-3"></i>
+                            <h5 class="card-title">Footer</h5>
+                            <p class="card-text">Contains additional information, links, and copyright notices at the bottom of the page.</p>
+                            <div class="mt-3">
+                                <code>&lt;footer&gt;</code>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- HTML Tags Reference -->
+        <section class="py-5">
+            <div class="row">
+                <div class="col-12">
+                    <h3 class="text-center mb-4">Common HTML Tags</h3>
+                </div>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <h5 class="mb-3">Self-Closing Tags</h5>
+                    <div class="table-responsive">
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>Tag</th>
+                                    <th>Purpose</th>
+                                    <th>Example</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><code>&lt;img&gt;</code></td>
+                                    <td>Images</td>
+                                    <td><code>&lt;img src="image.jpg" alt="Description"&gt;</code></td>
+                                </tr>
+                                <tr>
+                                    <td><code>&lt;br&gt;</code></td>
+                                    <td>Line break</td>
+                                    <td><code>&lt;br&gt;</code></td>
+                                </tr>
+                                <tr>
+                                    <td><code>&lt;hr&gt;</code></td>
+                                    <td>Horizontal rule</td>
+                                    <td><code>&lt;hr&gt;</code></td>
+                                </tr>
+                                <tr>
+                                    <td><code>&lt;input&gt;</code></td>
+                                    <td>Form input</td>
+                                    <td><code>&lt;input type="text"&gt;</code></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <div class="col-md-6">
+                    <h5 class="mb-3">Tags Requiring Closing</h5>
+                    <div class="table-responsive">
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>Tag</th>
+                                    <th>Purpose</th>
+                                    <th>Example</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><code>&lt;div&gt;</code></td>
+                                    <td>Container</td>
+                                    <td><code>&lt;div&gt;Content&lt;/div&gt;</code></td>
+                                </tr>
+                                <tr>
+                                    <td><code>&lt;p&gt;</code></td>
+                                    <td>Paragraph</td>
+                                    <td><code>&lt;p&gt;Text&lt;/p&gt;</code></td>
+                                </tr>
+                                <tr>
+                                    <td><code>&lt;a&gt;</code></td>
+                                    <td>Links</td>
+                                    <td><code>&lt;a href="#"&gt;Link&lt;/a&gt;</code></td>
+                                </tr>
+                                <tr>
+                                    <td><code>&lt;span&gt;</code></td>
+                                    <td>Inline text</td>
+                                    <td><code>&lt;span&gt;Text&lt;/span&gt;</code></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- HTML Examples -->
+        <section class="py-5">
+            <div class="row">
+                <div class="col-12">
+                    <h3 class="text-center mb-4">HTML Code Examples</h3>
+                </div>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="mb-0">Basic HTML Structure</h5>
+                        </div>
+                        <div class="card-body">
+                            <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;My Webpage&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;header&gt;
+        &lt;h1&gt;Welcome&lt;/h1&gt;
+    &lt;/header&gt;
+    
+    &lt;main&gt;
+        &lt;p&gt;This is the main content.&lt;/p&gt;
+    &lt;/main&gt;
+    
+    &lt;footer&gt;
+        &lt;p&gt;&copy; 2024&lt;/p&gt;
+    &lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="mb-0">HTML with Forms and Lists</h5>
+                        </div>
+                        <div class="card-body">
+                            <pre><code>&lt;form action="/submit" method="POST"&gt;
+    &lt;label for="name"&gt;Name:&lt;/label&gt;
+    &lt;input type="text" id="name" name="name" required&gt;
+    
+    &lt;label for="email"&gt;Email:&lt;/label&gt;
+    &lt;input type="email" id="email" name="email" required&gt;
+    
+    &lt;button type="submit"&gt;Submit&lt;/button&gt;
+&lt;/form&gt;
+
+&lt;ul&gt;
+    &lt;li&gt;First item&lt;/li&gt;
+    &lt;li&gt;Second item&lt;/li&gt;
+    &lt;li&gt;Third item&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- HTML Integration -->
+        <section class="py-5">
+            <div class="row">
+                <div class="col-12">
+                    <h3 class="text-center mb-4">HTML Integration with Other Technologies</h3>
+                </div>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-md-3">
+                    <div class="card text-center h-100">
+                        <div class="card-body">
+                            <i class="fab fa-css3-alt fa-3x text-primary mb-3"></i>
+                            <h5 class="card-title">CSS</h5>
+                            <p class="card-text">Link external stylesheets or add internal styles</p>
+                            <code>&lt;link href="styles.css" rel="stylesheet"&gt;</code>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-3">
+                    <div class="card text-center h-100">
+                        <div class="card-body">
+                            <i class="fab fa-js-square fa-3x text-warning mb-3"></i>
+                            <h5 class="card-title">JavaScript</h5>
+                            <p class="card-text">Add interactive functionality</p>
+                            <code>&lt;script src="script.js"&gt;&lt;/script&gt;</code>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-3">
+                    <div class="card text-center h-100">
+                        <div class="card-body">
+                            <i class="fas fa-image fa-3x text-success mb-3"></i>
+                            <h5 class="card-title">Images</h5>
+                            <p class="card-text">Display images with alt text</p>
+                            <code>&lt;img src="image.jpg" alt="Description"&gt;</code>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-3">
+                    <div class="card text-center h-100">
+                        <div class="card-body">
+                            <i class="fas fa-external-link-alt fa-3x text-info mb-3"></i>
+                            <h5 class="card-title">Iframes</h5>
+                            <p class="card-text">Embed external content</p>
+                            <code>&lt;iframe src="url"&gt;&lt;/iframe&gt;</code>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    <!-- Interactive HTML Demo removed -->
+
+        <!-- Common HTML Mistakes -->
+        <section class="py-5">
+            <div class="row">
+                <div class="col-12">
+                    <h3 class="text-center mb-4">Common HTML Mistakes and Best Practices</h3>
+                </div>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="card border-danger">
+                        <div class="card-header bg-danger text-white">
+                            <h5 class="mb-0">
+                                <i class="fas fa-times-circle me-2"></i>Incorrect Usage
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <ul class="list-unstyled">
+                                <li class="mb-2"><code>&lt;div&gt;&lt;h1&gt;Title&lt;/div&gt;</code> - Missing closing tag</li>
+                                <li class="mb-2"><code>&lt;img src="image.jpg"&gt;</code> - Missing alt attribute</li>
+                                <li class="mb-2"><code>&lt;br&gt;&lt;/br&gt;</code> - Self-closing tag shouldn't be closed</li>
+                                <li class="mb-2"><code>&lt;P&gt;Text&lt;/p&gt;</code> - Inconsistent case</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6">
+                    <div class="card border-success">
+                        <div class="card-header bg-success text-white">
+                            <h5 class="mb-0">
+                                <i class="fas fa-check-circle me-2"></i>Correct Usage
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <ul class="list-unstyled">
+                                <li class="mb-2"><code>&lt;div&gt;&lt;h1&gt;Title&lt;/h1&gt;&lt;/div&gt;</code> - Proper nesting</li>
+                                <li class="mb-2"><code>&lt;img src="image.jpg" alt="Description"&gt;</code> - With alt text</li>
+                                <li class="mb-2"><code>&lt;br&gt;</code> - Self-closing tag</li>
+                                <li class="mb-2"><code>&lt;p&gt;Text&lt;/p&gt;</code> - Consistent lowercase</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- HTML Validation -->
+        <section class="py-5">
+            <div class="row">
+                <div class="col-12">
+                    <h3 class="text-center mb-4">HTML Validation Demo</h3>
+                </div>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="mb-0">Test HTML Code</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="mb-3">
+                                <label for="validationInput" class="form-label">Enter HTML to validate:</label>
+                                <textarea class="form-control" id="validationInput" rows="4" placeholder="<h1>Test</h1>"><h1>Test</h1>
+<p>This is a test paragraph</p></textarea>
+                            </div>
+                            <button id="validateBtn" class="btn btn-primary" aria-describedby="validationResults">Validate HTML</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="mb-0">Validation Results</h5>
+                        </div>
+                        <div class="card-body">
+                            <div id="validationResults">
+                                <p class="text-muted">Enter HTML code and click validate to see results.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Navigation to Other Pages -->
+        <section class="py-5">
+            <div class="row">
+                <div class="col-12">
+                    <h3 class="text-center mb-4">Continue Learning</h3>
+                    <div class="row g-4">
+                        <div class="col-md-6 col-lg-3">
+                            <div class="tech-card" onclick="window.location.href='index.html'">
+                                <i class="fas fa-home fa-3x text-primary mb-3"></i>
+                                <h5>Home</h5>
+                                <p>Full Stack Overview</p>
+                                <div class="card-overlay">
+                                    <span>Go Home →</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-3">
+                            <div class="tech-card" onclick="window.location.href='css.html'">
+                                <i class="fab fa-css3-alt fa-3x text-primary mb-3"></i>
+                                <h5>CSS</h5>
+                                <p>Styling and Layout</p>
+                                <div class="card-overlay">
+                                    <span>Learn CSS →</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-3">
+                            <div class="tech-card" onclick="window.location.href='bootstrap.html'">
+                                <i class="fab fa-bootstrap fa-3x text-purple mb-3"></i>
+                                <h5>Bootstrap</h5>
+                                <p>Responsive Framework</p>
+                                <div class="card-overlay">
+                                    <span>Learn Bootstrap →</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-3">
+                            <div class="tech-card" onclick="window.location.href='javascript.html'">
+                                <i class="fab fa-js-square fa-3x text-warning mb-3"></i>
+                                <h5>JavaScript</h5>
+                                <p>Dynamic Behavior</p>
+                                <div class="card-overlay">
+                                    <span>Learn JavaScript →</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-light py-4 mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>About This Portfolio</h5>
+                    <p>HTML: Structuring Content for the Web.</p>
+                </div>
+                <div class="col-md-3">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="index.html" class="text-light">Home</a></li>
+                        <li><a href="fullstack.html" class="text-light">Full Stack</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h5>Connect</h5>
+                    <div class="social-links">
+                        <a href="https://github.com/dotankit" target="_blank" class="text-light me-2"><i class="fab fa-github fa-2x"></i></a>
+                        <a href="https://www.linkedin.com/in/ankit-bhattarai-1ba547346" target="_blank" class="text-light me-2"><i class="fab fa-linkedin fa-2x"></i></a>
+                        <a href="https://www.facebook.com/share/1AksfEpK6M/?mibextid=wwXIfr" target="_blank" class="text-light me-2"><i class="fab fa-facebook fa-2x"></i></a>
+                        <a href="https://www.instagram.com/ankitbhattarai10" target="_blank" class="text-light"><i class="fab fa-instagram fa-2x"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="bg-light">
+            <div class="text-center">
+                <p class="mb-0">&copy; 2025 Ankit Bhattarai. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" 
+            integrity="sha384-1BmE4kWBq78iYhFldvKuhfTAU6auU8tT94WrHftjDbrCEXSU1oBoqyl2QvZ6jIW3" 
+            crossorigin="anonymous"></script>
+
+    <!-- Custom JS -->
+    <script src="script.js" defer></script>
+</body>
+</html>
+
+</html>

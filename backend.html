@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Comprehensive guide to Backend Development - Learn about Node.js, Express, Django, and more.">
+    <title>Backend Development - Full Stack Portfolio</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="css/styles.css" rel="stylesheet">
+    <style>
+        .tech-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            height: 100%;
+            border: 1px solid #dee2e6;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .tech-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        .tech-card .card-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            font-weight: 600;
+        }
+        .tech-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        .section-title {
+            position: relative;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .code-sample {
+            background: #f8f9fa;
+            border-radius: 5px;
+            padding: 15px;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            overflow-x: auto;
+        }
+    </style>
+    <style>
+        /* Dark mode overrides */
+        [data-theme="dark"] .bg-light {
+            background-color: var(--card-bg) !important;
+            color: var(--text-color);
+        }
+        
+        [data-theme="dark"] .tech-card {
+            background-color: var(--card-bg);
+            border-color: var(--border-color);
+        }
+        
+        .tech-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease, border-color 0.3s ease;
+            height: 100%;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            overflow: hidden;
+            background-color: var(--card-bg);
+            color: var(--text-color);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-gradient fixed-top" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;">
+        <div class="container d-flex align-items-center">
+            <a class="navbar-brand fw-bold" href="index.html">
+                <i class="fas fa-code me-2" style="color: #ffd700;"></i>
+        
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">
+                            <i class="fas fa-home me-1" style="color: #87ceeb;"></i> Home
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="fullstack.html">
+                            <i class="fas fa-code me-1" style="color: #00ff9d;"></i> Full Stack
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="backend.html">
+                            <i class="fas fa-server me-1" style="color: #00ff9d;"></i> Backend
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="html.html">
+                            <i class="fab fa-html5 me-1" style="color: #e34c26;"></i> HTML
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="css.html">
+                            <i class="fab fa-css3-alt me-1" style="color: #264de4;"></i> CSS
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="bootstrap.html">
+                            <i class="fab fa-bootstrap me-1" style="color: #7952b3;"></i> Bootstrap
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="javascript.html">
+                            <i class="fab fa-js-square me-1" style="color: #f7df1e;"></i> JavaScript
+                        </a>
+                    </li>
+                </ul>
+                <button class="btn btn-outline-warning ms-3 fw-bold" id="themeToggle" aria-label="Toggle dark mode">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-5 pt-5">
+        <!-- Hero Section -->
+        <header class="py-5">
+            <div class="row align-items-center">
+                <div class="col-lg-7">
+                    <h1 class="display-4 fw-bold mb-4"><i class="fas fa-server text-primary me-3"></i>Backend Development</h1>
+                    <p class="lead mb-4">The engine behind the scenes that powers web applications. Master server-side programming, databases, APIs, and more.</p>
+                    <div class="d-flex gap-3">
+                        <a href="#frameworks" class="btn btn-primary btn-lg">Frameworks</a>
+                        <a href="#databases" class="btn btn-primary btn-lg">Databases</a>
+                        <a href="#apis" class="btn btn-primary btn-lg">APIs</a>
+                    </div>
+                </div>
+                <div class="col-lg-5 text-center mt-4 mt-lg-0">
+                    <img src="/img/img2.webp" alt="Backend Development" class="img-fluid rounded shadow">
+                </div>
+            </div>
+        </header>
+
+        <!-- HTTP & REST Section -->
+        <section id="http-rest" class="py-5">
+            <div class="row">
+                <div class="col-lg-10 mx-auto">
+                    <h2 class="text-center section-title">
+                        <i class="fas fa-plug text-info me-2"></i>HTTP and REST API Basics
+                    </h2>
+                    <p class="lead text-center mb-5">Understanding the foundation of web communication and API design principles</p>
+                    
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <div class="card h-100">
+                                <div class="card-header bg-dark text-white">
+                                    <h5 class="mb-0">HTTP Methods</h5>
+                                </div>
+                                <div class="card-body">
+                                    <ul class="list-group list-group-flush">
+                                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                                            <span><code>GET</code> - Retrieve resources</span>
+                                            <span class="badge bg-primary rounded-pill">Safe</span>
+                                        </li>
+                                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                                            <span><code>POST</code> - Create new resources</span>
+                                            <span class="badge bg-warning text-dark rounded-pill">Not Idempotent</span>
+                                        </li>
+                                        <li class="list-group-item"><code>PUT</code> - Update existing resources (idempotent)</li>
+                                        <li class="list-group-item"><code>PATCH</code> - Partially update resources</li>
+                                        <li class="list-group-item"><code>DELETE</code> - Remove resources</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card h-100">
+                                <div class="card-header bg-primary text-white">
+                                    <h5 class="mb-0">RESTful Endpoints</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="code-sample">
+                                        <code># Resource: Articles
+GET    /api/articles        # List all articles
+POST   /api/articles        # Create new article
+GET    /api/articles/{id}   # Get specific article
+PUT    /api/articles/{id}   # Update article
+PATCH  /api/articles/{id}   # Partially update article
+DELETE /api/articles/{id}   # Delete article</code>
+                                    </div>
+                                    <div class="alert alert-info mt-3">
+                                        <i class="fas fa-info-circle me-2"></i>
+                                        REST APIs use HTTP methods to perform CRUD operations on resources.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card mt-4">
+                        <div class="card-header bg-success text-white">
+                            <h5 class="mb-0">HTTP Status Codes</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="row g-3">
+                                <div class="col-md-3">
+                                    <div class="p-3 border rounded">
+                                        <h6 class="text-success">2xx Success</h6>
+                                        <ul class="list-unstyled mb-0">
+                                            <li><code>200</code> OK</li>
+                                            <li><code>201</code> Created</li>
+                                            <li><code>204</code> No Content</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="p-3 border rounded">
+                                        <h6 class="text-primary">3xx Redirection</h6>
+                                        <ul class="list-unstyled mb-0">
+                                            <li><code>301</code> Moved Permanently</li>
+                                            <li><code>304</code> Not Modified</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="p-3 border rounded">
+                                        <h6 class="text-warning">4xx Client Error</h6>
+                                        <ul class="list-unstyled mb-0">
+                                            <li><code>400</code> Bad Request</li>
+                                            <li><code>401</code> Unauthorized</li>
+                                            <li><code>403</code> Forbidden</li>
+                                            <li><code>404</code> Not Found</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="p-3 border rounded">
+                                        <h6 class="text-danger">5xx Server Error</h6>
+                                        <ul class="list-unstyled mb-0">
+                                            <li><code>500</code> Internal Server Error</li>
+                                            <li><code>502</code> Bad Gateway</li>
+                                            <li><code>503</code> Service Unavailable</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Backend Frameworks Section -->
+        <section id="frameworks" class="py-5 bg-light">
+            <div class="container">
+                <h2 class="text-center section-title">
+                    <i class="fas fa-code-branch text-primary me-2"></i>Backend Frameworks
+                </h2>
+                <p class="lead text-center mb-5">Choose the right tool for your backend development needs</p>
+
+                <div class="row g-4">
+                    <!-- Node.js Card -->
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card h-100 tech-card">
+                            <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
+                                <h5 class="mb-0"><i class="fab fa-node-js me-2"></i>Node.js</h5>
+                                <span class="badge bg-success">Popular</span>
+                            </div>
+                            <div class="card-body">
+                                <h6 class="text-muted">JavaScript Runtime</h6>
+                                <p class="card-text">Build scalable network applications using JavaScript on the server-side with non-blocking I/O.</p>
+                                
+                                <div class="mb-3">
+                                    <h6>Key Features:</h6>
+                                    <ul class="list-unstyled">
+                                        <li><i class="fas fa-check-circle text-success me-2"></i>Non-blocking, event-driven architecture</li>
+                                        <li><i class="fas fa-check-circle text-success me-2"></i>NPM ecosystem with over 1M packages</li>
+                                        <li><i class="fas fa-check-circle text-success me-2"></i>Great for real-time applications</li>
+                                    </ul>
+                                </div>
+
+                                <div class="code-sample mb-3">
+                                    <code>// Express.js example
+const express = require('express');
+const app = express();
+
+app.get('/', (req, res) => {
+  res.json({ message: 'Hello World!' });
+});
+
+app.listen(3000, () => {
+  console.log('Server running on port 3000');
+});</code>
+                                </div>
+
+                                <div class="d-grid gap-2">
+                                    <a href="#" class="btn btn-outline-dark">
+                                        <i class="fab fa-github me-2"></i>View on GitHub
+                                    </a>
+                                    <a href="#" class="btn btn-primary">
+                                        <i class="fas fa-book me-2"></i>Documentation
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Python Card -->
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card h-100 tech-card">
+                            <div class="card-header bg-primary text-white">
+                                <h5 class="mb-0"><i class="fab fa-python me-2"></i>Python</h5>
+                            </div>
+                            <div class="card-body">
+                                <h6 class="text-muted">Django & Flask</h6>
+                                <p class="card-text">Powerful and clean syntax with batteries-included frameworks for rapid development.</p>
+                                
+                                <div class="mb-3">
+                                    <h6>Key Features:</h6>
+                                    <ul class="list-unstyled">
+                                        <li><i class="fas fa-check-circle text-success me-2"></i>Clean and readable code</li>
+                                        <li><i class="fas fa-check-circle text-success me-2"></i>Strong community support</li>
+                                        <li><i class="fas fa-check-circle text-success me-2"></i>Great for data science and AI</li>
+                                    </ul>
+                                </div>
+
+                                <div class="code-sample mb-3">
+                                    <code># Flask example
+from flask import Flask, jsonify
+
+app = Flask(__name__)
+
+@app.route('/')
+def hello():
+    return jsonify({"message": "Hello, World!"})
+
+if __name__ == '__main__':
+    app.run(debug=True)</code>
+                                </div>
+
+                                <div class="d-grid gap-2">
+                                    <a href="#" class="btn btn-outline-dark">
+                                        <i class="fab fa-github me-2"></i>View on GitHub
+                                    </a>
+                                    <a href="#" class="btn btn-primary">
+                                        <i class="fas fa-book me-2"></i>Documentation
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PHP Card -->
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card h-100 tech-card">
+                            <div class="card-header bg-info text-white">
+                                <h5 class="mb-0"><i class="fab fa-php me-2"></i>PHP</h5>
+                            </div>
+                            <div class="card-body">
+                                <h6 class="text-muted">Laravel & Core PHP</h6>
+                                <p class="card-text">Widely-used open source scripting language especially suited for web development.</p>
+                                
+                                <div class="mb-3">
+                                    <h6>Key Features:</h6>
+                                    <ul class="list-unstyled">
+                                        <li><i class="fas fa-check-circle text-success me-2"></i>Huge community and resources</li>
+                                        <li><i class="fas fa-check-circle text-success me-2"></i>Great for CMS development</li>
+                                        <li><i class="fas fa-check-circle text-success me-2"></i>Easy deployment options</li>
+                                    </ul>
+                                </div>
+
+                                <div class="code-sample mb-3">
+                                    <code>// Laravel example
+Route::get('/', function () {
+    return response()->json([
+        'message' => 'Hello World!'
+    ]);
+});
+
+// Core PHP example
+header('Content-Type: application/json');
+echo json_encode(['message' => 'Hello World!']);</code>
+                                </div>
+
+                                <div class="d-grid gap-2">
+                                    <a href="#" class="btn btn-outline-dark">
+                                        <i class="fab fa-github me-2"></i>View on GitHub
+                                    </a>
+                                    <a href="#" class="btn btn-primary">
+                                        <i class="fas fa-book me-2"></i>Documentation
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Framework Comparison -->
+                <div class="card mt-4">
+                    <div class="card-header bg-light">
+                        <h5 class="mb-0">Framework Comparison</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-bordered">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Framework</th>
+                                        <th>Language</th>
+                                        <th>Learning Curve</th>
+                                        <th>Use Case</th>
+                                        <th>Performance</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Express.js</td>
+                                        <td>JavaScript</td>
+                                        <td>Easy</td>
+                                        <td>APIs, Real-time</td>
+                                        <td>Fast</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Django</td>
+                                        <td>Python</td>
+                                        <td>Moderate</td>
+                                        <td>Full-stack, Data</td>
+                                        <td>Good</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Laravel</td>
+                                        <td>PHP</td>
+                                        <td>Easy</td>
+                                        <td>Web Apps, CMS</td>
+                                        <td>Good</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Database Section -->
+        <section id="databases" class="py-5">
+            <div class="container">
+                <h2 class="text-center section-title">
+                    <i class="fas fa-database text-primary me-2"></i>Database Technologies
+                </h2>
+                <p class="lead text-center mb-5">Store, manage, and retrieve your application's data efficiently</p>
+
+                <div class="row g-4">
+                    <!-- SQL Databases -->
+                    <div class="col-md-6">
+                        <div class="card h-100">
+                            <div class="card-header bg-primary text-white">
+                                <h5 class="mb-0"><i class="fas fa-database me-2"></i>SQL Databases</h5>
+                            </div>
+                            <div class="card-body">
+                                <p>Relational databases that use structured query language for defining and manipulating data.</p>
+                                
+                                <div class="mb-3">
+                                    <h6>Popular Options:</h6>
+                                    <div class="row g-3">
+                                        <div class="col-6">
+                                            <div class="p-3 border rounded">
+                                                <h6><i class="fas fa-database text-primary me-2"></i>MySQL</h6>
+                                                <p class="small mb-2">The world's most popular open-source database</p>
+                                                <span class="badge bg-primary">Relational</span>
+                                                <span class="badge bg-secondary">ACID</span>
+                                            </div>
+                                        </div>
+                                        <div class="col-6">
+                                            <div class="p-3 border rounded">
+                                                <h6><i class="fas fa-database text-info me-2"></i>PostgreSQL</h6>
+                                                <p class="small mb-2">Advanced open-source relational database</p>
+                                                <span class="badge bg-info text-dark">JSON Support</span>
+                                                <span class="badge bg-secondary">ACID</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="code-sample mb-3">
+                                    <code>-- SQL Query Example
+SELECT u.name, COUNT(o.id) as order_count
+FROM users u
+LEFT JOIN orders o ON u.id = o.user_id
+WHERE u.status = 'active'
+GROUP BY u.id
+ORDER BY order_count DESC
+LIMIT 10;</code>
+                                </div>
+
+                                <div class="alert alert-info">
+                                    <i class="fas fa-lightbulb me-2"></i>
+                                    <strong>Use SQL databases when:</strong> You need complex queries, transactions, and data integrity is crucial.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- NoSQL Databases -->
+                    <div class="col-md-6">
+                        <div class="card h-100">
+                            <div class="card-header bg-success text-white">
+                                <h5 class="mb-0"><i class="fas fa-server me-2"></i>NoSQL Databases</h5>
+                            </div>
+                            <div class="card-body">
+                                <p>Non-relational databases designed for specific data models and have flexible schemas.</p>
+                                
+                                <div class="mb-3">
+                                    <h6>Popular Options:</h6>
+                                    <div class="row g-3">
+                                        <div class="col-6">
+                                            <div class="p-3 border rounded">
+                                                <h6><i class="fas fa-leaf text-success me-2"></i>MongoDB</h6>
+                                                <p class="small mb-2">Document-oriented NoSQL database</p>
+                                                <span class="badge bg-success">Document</span>
+                                                <span class="badge bg-secondary">Flexible Schema</span>
+                                            </div>
+                                        </div>
+                                        <div class="col-6">
+                                            <div class="p-3 border rounded">
+                                                <h6><i class="fas fa-bolt text-warning me-2"></i>Redis</h6>
+                                                <p class="small mb-2">In-memory data structure store</p>
+                                                <span class="badge bg-warning text-dark">Key-Value</span>
+                                                <span class="badge bg-secondary">Cache</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="code-sample mb-3">
+                                    <code>// MongoDB Query Example
+db.users.aggregate([
+  { $match: { status: 'active' } },
+  { $lookup: {
+      from: 'orders',
+      localField: '_id',
+      foreignField: 'user_id',
+      as: 'orders'
+  }},
+  { $project: {
+      name: 1,
+      orderCount: { $size: '$orders' }
+  }},
+  { $sort: { orderCount: -1 } },
+  { $limit: 10 }
+])</code>
+                                </div>
+
+                                <div class="alert alert-success">
+                                    <i class="fas fa-lightbulb me-2"></i>
+                                    <strong>Use NoSQL when:</strong> You need to handle large volumes of data, require flexible schemas, or need horizontal scaling.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ORM Section -->
+                <div class="card mt-4">
+                    <div class="card-header bg-dark text-white">
+                        <h5 class="mb-0"><i class="fas fa-sitemap me-2"></i>ORMs (Object-Relational Mapping)</h5>
+                    </div>
+                    <div class="card-body">
+                        <p>ORMs allow you to interact with your database using your preferred programming language instead of SQL.</p>
+                        
+                        <div class="row g-4 mt-3">
+                            <div class="col-md-4">
+                                <div class="p-3 border rounded h-100">
+                                    <h6><i class="fab fa-node-js text-success me-2"></i>Sequelize (Node.js)</h6>
+                                    <pre class="mb-2"><code>const user = await User.findOne({
+  where: { email: 'user@example.com' },
+  include: [Order]
+});</code></pre>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="p-3 border rounded h-100">
+                                    <h6><i class="fab fa-python text-primary me-2"></i>SQLAlchemy (Python)</h6>
+                                    <pre class="mb-2"><code>user = session.query(User)\
+    .filter(User.email == 'user@example.com')\
+    .first()</code></pre>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="p-3 border rounded h-100">
+                                    <h6><i class="fab fa-php text-info me-2"></i>Eloquent (PHP/Laravel)</h6>
+                                    <pre class="mb-2"><code>$user = User::with('orders')
+    ->where('email', 'user@example.com')
+    ->first();</code></pre>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+	</div>
+
+        <!-- API Integration Section -->
+        <section id="apis" class="py-5 bg-light">
+            <div class="container">
+                <h2 class="text-center section-title">
+                    <i class="fas fa-plug text-primary me-2"></i>API Integration
+                </h2>
+                <p class="lead text-center mb-5">Connect your backend with external services and build powerful integrations</p>
+
+                <div class="row g-4">
+                    <!-- REST API -->
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card h-100">
+                            <div class="card-header bg-primary text-white">
+                                <h5 class="mb-0"><i class="fas fa-exchange-alt me-2"></i>REST APIs</h5>
+                            </div>
+                            <div class="card-body">
+                                <p>Build and consume RESTful APIs with best practices.</p>
+                                
+                                <h6 class="mt-4">Key Concepts:</h6>
+                                <ul class="list-unstyled">
+                                    <li><i class="fas fa-check-circle text-success me-2"></i>Resource-based URLs</li>
+                                    <li><i class="fas fa-check-circle text-success me-2"></i>HTTP methods (GET, POST, PUT, DELETE)</li>
+                                    <li><i class="fas fa-check-circle text-success me-2"></i>Status codes</li>
+                                    <li><i class="fas fa-check-circle text-success me-2"></i>Authentication (JWT, OAuth)</li>
+                                </ul>
+
+                                <div class="code-sample mt-3">
+                                    <code>// Express.js REST API example
+app.get('/api/users', async (req, res) => {
+  try {
+    const users = await User.find();
+    res.json(users);
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+});</code>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- GraphQL -->
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card h-100">
+                            <div class="card-header bg-success text-white">
+                                <h5 class="mb-0"><i class="fas fa-project-diagram me-2"></i>GraphQL</h5>
+                            </div>
+                            <div class="card-body">
+                                <p>Query language for your API that gives clients the power to ask for exactly what they need.</p>
+                                
+                                <h6 class="mt-4">Key Features:</h6>
+                                <ul class="list-unstyled">
+                                    <li><i class="fas fa-check-circle text-success me-2"></i>Single endpoint</li>
+                                    <li><i class="fas fa-check-circle text-success me-2"></i>No over-fetching/under-fetching</li>
+                                    <li><i class="fas fa-check-circle text-success me-2"></i>Strongly typed schema</li>
+                                    <li><i class="fas fa-check-circle text-success me-2"></i>Real-time with Subscriptions</li>
+                                </ul>
+
+                                <div class="code-sample mt-3">
+                                    <code># GraphQL Query Example
+query {
+  user(id: "1") {
+    name
+    email
+    posts {
+      title
+      comments {
+        text
+        author { name }
+      }
+    }
+  }
+}</code>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- WebSockets -->
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card h-100">
+                            <div class="card-header bg-info text-white">
+                                <h5 class="mb-0"><i class="fas fa-bolt me-2"></i>WebSockets</h5>
+                            </div>
+                            <div class="card-body">
+                                <p>Enable real-time, bidirectional communication between client and server.</p>
+                                
+                                <h6 class="mt-4">Use Cases:</h6>
+                                <ul class="list-unstyled">
+                                    <li><i class="fas fa-comment-dots text-primary me-2"></i>Chat applications</li>
+                                    <li><i class="fas fa-bell text-primary me-2"></i>Live notifications</li>
+                                    <li><i class="fas fa-chart-line text-primary me-2"></i>Real-time dashboards</li>
+                                    <li><i class="fas fa-gamepad text-primary me-2"></i>Multiplayer games</li>
+                                </ul>
+
+                                <div class="code-sample mt-3">
+                                    <code>// Socket.io example (Node.js)
+const io = require('socket.io')(server);
+
+io.on('connection', (socket) => {
+  console.log('New client connected');
+  
+  socket.on('chat message', (msg) => {
+    io.emit('chat message', msg);
+  });
+  
+  socket.on('disconnect', () => {
+    console.log('Client disconnected');
+  });
+});</code>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- API Tools -->
+                <div class="card mt-4">
+                    <div class="card-header bg-dark text-white">
+                        <h5 class="mb-0"><i class="fas fa-tools me-2"></i>API Development Tools</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row g-4">
+                            <div class="col-md-4">
+                                <div class="p-3 border rounded h-100">
+                                    <h6><i class="fas fa-file-alt text-primary me-2"></i>OpenAPI/Swagger</h6>
+                                    <p class="small">Design, document, and test your APIs with the OpenAPI Specification.</p>
+                                    <a href="https://swagger.io/" target="_blank" class="btn btn-sm btn-outline-primary">Learn More</a>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="p-3 border rounded h-100">
+                                    <h6><i class="fas fa-bolt text-warning me-2"></i>Postman</h6>
+                                    <p class="small">API development environment with testing, documentation, and monitoring.</p>
+                                    <a href="https://www.postman.com/" target="_blank" class="btn btn-sm btn-outline-warning">Learn More</a>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="p-3 border rounded h-100">
+                                    <h6><i class="fas fa-shield-alt text-success me-2"></i>JWT</h6>
+                                    <p class="small">JSON Web Tokens for secure API authentication and information exchange.</p>
+                                    <a href="https://jwt.io/" target="_blank" class="btn btn-sm btn-outline-success">Learn More</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Authentication Section -->
+        <section id="authentication" class="py-5">
+            <div class="container">
+                <h2 class="text-center section-title">
+                    <i class="fas fa-user-shield text-primary me-2"></i>Authentication & Authorization
+                </h2>
+                <p class="lead text-center mb-5">Secure your application with modern authentication methods</p>
+
+                <div class="row g-4">
+                    <div class="col-md-6">
+                        <div class="card h-100">
+                            <div class="card-header bg-primary text-white">
+                                <h5 class="mb-0"><i class="fas fa-key me-2"></i>JWT (JSON Web Tokens)</h5>
+                            </div>
+                            <div class="card-body">
+                                <p>Compact, URL-safe means of representing claims to be transferred between two parties.</p>
+                                
+                                <div class="code-sample my-3">
+                                    <code>// JWT Structure
+Header.Payload.Signature
+
+eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.
+eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.
+SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c</code>
+                                </div>
+
+                                <h6>Implementation Example (Node.js):</h6>
+                                <pre><code>// Generate JWT
+const token = jwt.sign(
+  { userId: user._id, role: 'admin' },
+  process.env.JWT_SECRET,
+  { expiresIn: '1h' }
+);
+
+// Verify JWT
+jwt.verify(token, process.env.JWT_SECRET, (err, decoded) => {
+  if (err) return res.status(401).json({ error: 'Invalid token' });
+  req.user = decoded;
+  next();
+});</code></pre>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="card h-100">
+                            <div class="card-header bg-success text-white">
+                                <h5 class="mb-0"><i class="fas fa-user-friends me-2"></i>OAuth 2.0 & OpenID Connect</h5>
+                            </div>
+                            <div class="card-body">
+                                <p>Industry-standard protocol for authorization and authentication.</p>
+                                
+                                <div class="mb-3">
+                                    <h6>OAuth 2.0 Flows:</h6>
+                                    <ul class="list-unstyled">
+                                        <li><i class="fas fa-arrow-right text-primary me-2"></i>Authorization Code</li>
+                                        <li><i class="fas fa-arrow-right text-primary me-2"></i>Implicit</li>
+                                        <li><i class="fas fa-arrow-right text-primary me-2"></i>Client Credentials</li>
+                                        <li><i class="fas fa-arrow-right text-primary me-2"></i>Device Code</li>
+                                    </ul>
+                                </div>
+
+                                <div class="alert alert-info">
+                                    <i class="fas fa-info-circle me-2"></i>
+                                    <strong>Best Practice:</strong> Use existing identity providers (Google, Facebook, GitHub) when possible to reduce security risks.
+                                </div>
+
+                                <h6 class="mt-4">Security Considerations:</h6>
+                                <ul>
+                                    <li>Always use HTTPS</li>
+                                    <li>Store secrets securely (environment variables)</li>
+                                    <li>Implement rate limiting</li>
+                                    <li>Use secure, httpOnly cookies when possible</li>
+                                    <li>Keep dependencies updated</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Deployment & DevOps Section -->
+        <section id="devops" class="py-5 bg-light">
+            <div class="container">
+                <h2 class="text-center section-title">
+                    <i class="fas fa-rocket text-primary me-2"></i>Deployment & DevOps
+                </h2>
+                <p class="lead text-center mb-5">Deploy and manage your backend applications with confidence</p>
+
+                <div class="row g-4">
+                    <div class="col-md-4">
+                        <div class="card h-100">
+                            <div class="card-header bg-primary text-white">
+                                <h5 class="mb-0"><i class="fab fa-docker me-2"></i>Containerization</h5>
+                            </div>
+                            <div class="card-body">
+                                <p>Package your application with all its dependencies into a standardized unit for software development.</p>
+                                
+                                <h6 class="mt-3">Docker Example:</h6>
+                                <pre><code># Dockerfile
+FROM node:16
+
+WORKDIR /app
+COPY package*.json ./
+RUN npm install
+
+COPY . .
+
+EXPOSE 3000
+CMD ["npm", "start"]</code></pre>
+                                
+                                <div class="alert alert-info mt-3">
+                                    <i class="fas fa-lightbulb me-2"></i>
+                                    <strong>Best Practice:</strong> Use multi-stage builds to reduce final image size.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="card h-100">
+                            <div class="card-header bg-success text-white">
+                                <h5 class="mb-0"><i class="fas fa-cloud me-2"></i>Cloud Platforms</h5>
+                            </div>
+                            <div class="card-body">
+                                <p>Deploy your applications to scalable cloud infrastructure.</p>
+                                
+                                <div class="mb-3">
+                                    <h6>Popular Options:</h6>
+                                    <ul class="list-unstyled">
+                                        <li><i class="fab fa-aws text-warning me-2"></i>AWS (EC2, ECS, Lambda)</li>
+                                        <li><i class="fab fa-google text-danger me-2"></i>Google Cloud (GKE, Cloud Run)</li>
+                                        <li><i class="fas fa-cloud text-primary me-2"></i>Azure (App Service, AKS)</li>
+                                        <li><i class="fas fa-server text-info me-2"></i>DigitalOcean (Droplets, Kubernetes)</li>
+                                    </ul>
+                                </div>
+
+                                <div class="alert alert-success">
+                                    <i class="fas fa-tachometer-alt me-2"></i>
+                                    <strong>Pro Tip:</strong> Start with Platform as a Service (PaaS) solutions before moving to Infrastructure as a Service (IaaS) for simpler deployments.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="card h-100">
+                            <div class="card-header bg-info text-white">
+                                <h5 class="mb-0"><i class="fas fa-code-branch me-2"></i>CI/CD Pipelines</h5>
+                            </div>
+                            <div class="card-body">
+                                <p>Automate your development workflow with Continuous Integration and Continuous Deployment.</p>
+                                
+                                <h6 class="mt-3">GitHub Actions Example:</h6>
+                                <pre><code># .github/workflows/deploy.yml
+name: Deploy to Production
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v2
+      - name: Install dependencies
+        run: npm ci
+      - name: Run tests
+        run: npm test
+      - name: Deploy to production
+        run: ./deploy.sh
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Monitoring & Logging -->
+                <div class="card mt-4">
+                    <div class="card-header bg-dark text-white">
+                        <h5 class="mb-0"><i class="fas fa-chart-line me-2"></i>Monitoring & Logging</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row g-4">
+                            <div class="col-md-6">
+                                <h6><i class="fas fa-exclamation-triangle text-warning me-2"></i>Error Tracking</h6>
+                                <ul class="list-unstyled">
+                                    <li><i class="fas fa-check-circle text-success me-2"></i>Sentry</li>
+                                    <li><i class="fas fa-check-circle text-success me-2"></i>Datadog</li>
+                                    <li><i class="fas fa-check-circle text-success me-2"></i>New Relic</li>
+                                </ul>
+                            </div>
+                            <div class="col-md-6">
+                                <h6><i class="fas fa-file-alt text-primary me-2"></i>Log Management</h6>
+                                <ul class="list-unstyled">
+                                    <li><i class="fas fa-check-circle text-success me-2"></i>ELK Stack</li>
+                                    <li><i class="fas fa-check-circle text-success me-2"></i>Graylog</li>
+                                    <li><i class="fas fa-check-circle text-success me-2"></i>Papertrail</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="bg-dark text-light py-4 mt-5">
+            <div class="container text-center">
+                <p>&copy; 2025 Full Stack Development ePortfolio - CET138 Assignment 1</p>
+                <p>Backend: APIs, data, and security</p>
+            </div>
+        </footer>
+
+        
+        
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-light py-4 mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>About This Portfolio</h5>
+                    <p>This portfolio showcases my journey as a Computer Science student, highlighting my projects and skills in cybersecurity and web development.</p>
+                </div>
+                <div class="col-md-3">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="index.html" class="text-light">Home</a></li>
+                        <li><a href="fullstack.html" class="text-light">Full Stack</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h5>Connect</h5>
+                    <div class="social-links">
+                        <a href="https://github.com/dotankit" target="_blank" class="text-light me-2"><i class="fab fa-github fa-2x"></i></a>
+                        <a href="https://www.linkedin.com/in/ankit-bhattarai-1ba547346" target="_blank" class="text-light me-2"><i class="fab fa-linkedin fa-2x"></i></a>
+                        <a href="https://www.facebook.com/share/1AksfEpK6M/?mibextid=wwXIfr" target="_blank" class="text-light me-2"><i class="fab fa-facebook fa-2x"></i></a>
+                        <a href="https://www.instagram.com/ankitbhattarai10" target="_blank" class="text-light"><i class="fab fa-instagram fa-2x"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="bg-light">
+            <div class="text-center">
+                <p class="mb-0">&copy; 2025 Ankit Bhattarai. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" 
+            integrity="sha384-1BmE4kWBq78iYhFldvKuhfTAU6auU8tT94WrHftjDbrCEXSU1oBoqyl2QvZ6jIW3" 
+            crossorigin="anonymous"></script>
+
+    <!-- Custom JS -->
+    <script src="script.js" defer></script>
+</body>
+</html>
+
+</html>
+

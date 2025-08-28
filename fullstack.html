@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explore Full Stack Development - A comprehensive guide to Frontend, Backend, and Database technologies.">
+    <title>Full Stack Development - My Portfolio</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="css/styles.css" rel="stylesheet">
+    <style>
+        /* Dark mode overrides */
+        [data-theme="dark"] .bg-light {
+            background-color: var(--card-bg) !important;
+            color: var(--text-color);
+        }
+        
+        [data-theme="dark"] .tech-card {
+            background-color: var(--card-bg);
+            border-color: var(--border-color);
+        }
+        
+        .tech-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease, border-color 0.3s ease;
+            height: 100%;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            overflow: hidden;
+            background-color: var(--card-bg);
+            color: var(--text-color);
+        }
+        .tech-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        .tech-card .card-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            font-weight: 600;
+        }
+        .tech-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        .section-title {
+            position: relative;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-gradient fixed-top" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;">
+        <div class="container d-flex align-items-center">
+            <a class="navbar-brand fw-bold" href="index.html">
+                <i class="fas fa-user-graduate me-2" style="color: #ffd700;"></i>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link fw-bold" href="index.html" style="color: #ffffff !important;">
+                            <i class="fas fa-home me-1" style="color: #87ceeb;"></i> Home
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link fw-bold active" href="fullstack.html" style="color: #ffffff !important;">
+                            <i class="fas fa-code me-1" style="color: #00ff9d;"></i> Full Stack
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link fw-bold" href="html.html" style="color: #ffffff !important;">
+                            <i class="fab fa-html5 me-1" style="color: #e34f26;"></i> HTML
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link fw-bold" href="css.html" style="color: #ffffff !important;">
+                            <i class="fab fa-css3-alt me-1" style="color: #264de4;"></i> CSS
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link fw-bold" href="bootstrap.html" style="color: #ffffff !important;">
+                            <i class="fab fa-bootstrap me-1" style="color: #7952b3;"></i> Bootstrap
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link fw-bold" href="javascript.html" style="color: #ffffff !important;">
+                            <i class="fab fa-js-square me-1" style="color: #f0db4f;"></i> JavaScript
+                        </a>
+                    </li>
+                </ul>
+                <button class="btn btn-outline-warning ms-3 fw-bold" id="themeToggle" aria-label="Toggle dark mode">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+    <!-- Hero Section -->
+    <header class="bg-light py-5 mt-5">
+        <div class="container py-5">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <h1 class="display-4 fw-bold mb-4">Full Stack Development</h1>
+                    <p class="lead mb-4">
+                        Full Stack Development refers to the practice of building both the front-end and back-end of web applications. A full stack developer works on the user-facing part of the website, known as the front end, using technologies like HTML, CSS, and JavaScript to create interactive and visually appealing interfaces. They also handle the back end, which includes server-side programming, databases, and application logic, using technologies like Python, Node.js, or PHP. By understanding the complete application flow, full stack developers can make better design decisions, ensure smooth communication between different parts of the application, and deliver efficient, scalable, and user-friendly web solutions.
+                    </p>
+
+                    <div class="d-flex gap-3">
+                        <a href="#frontend" class="btn btn-primary btn-lg">Frontend</a>
+                        <a href="#backend" class="btn btn-primary btn-lg">Backend</a>
+                        <a href="#database" class="btn btn-primary btn-lg">Database</a>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <img src="/img/img.png" alt="Full Stack Development" class="img-fluid rounded shadow" style="height: 400px; width: 80%; object-fit: cover; margin: 0 auto; display: block;">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+<div class="container py-5">
+    <section id="fullstack" class="mb-5">
+        <h2 class="text-center section-title">Full Stack Development</h2>
+        <div class="row g-4 mt-4">
+            <!-- Frontend Card -->
+            <div class="col-md-4">
+                <div class="card h-100 text-center">
+                    <div class="card-body">
+                        <i class="fas fa-laptop-code fa-3x text-primary mb-3"></i>
+                        <h5 class="card-title">Frontend</h5>
+                        <p class="card-text">
+                            The part of a website that users interact with directly. It includes text, images, buttons, navigation, and all visible content.
+                        </p>
+                        <div class="tech-stack mb-2">
+                            <span class="badge bg-primary me-1">ReactJS</span>
+                            <span class="badge bg-primary me-1">VueJS</span>
+                            <span class="badge bg-primary">NextJS</span>
+                        </div>
+                        <a href="frontend.html" class="btn btn-outline-primary">Learn More</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Backend Card -->
+            <div class="col-md-4">
+                <div class="card h-100 text-center">
+                    <div class="card-body">
+                        <i class="fas fa-server fa-3x text-success mb-3"></i>
+                        <h5 class="card-title">Backend</h5>
+                        <p class="card-text">
+                            Server-side logic that handles data, user authentication, and business rules behind the scenes.
+                        </p>
+                        <div class="tech-stack mb-2">
+                            <span class="badge bg-success me-1">NodeJS</span>
+                            <span class="badge bg-success me-1">PHP</span>
+                            <span class="badge bg-success">Laravel</span>
+                        </div>
+                        <a href="backend.html" class="btn btn-outline-success">Learn More</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Database Card -->
+            <div class="col-md-4">
+                <div class="card h-100 text-center">
+                    <div class="card-body">
+                        <i class="fas fa-database fa-3x text-warning mb-3"></i>
+                        <h5 class="card-title">Database</h5>
+                        <p class="card-text">
+                            Data storage and management systems that allow efficient retrieval and manipulation of information.
+                        </p>
+                        <div class="tech-stack mb-2">
+                            <span class="badge bg-warning me-1">MongoDB</span>
+                            <span class="badge bg-warning me-1">MySQL</span>
+                            <span class="badge bg-warning">Redis</span>
+                        </div>
+                        <a href="database.html" class="btn btn-outline-warning">Learn More</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Popular Tech Stacks -->
+            <div class="row mt-5">
+                <div class="col-12">
+                    <h3 class="text-center mb-4">Popular Technology Stacks</h3>
+                    <div class="row g-3">
+                        <div class="col-md-6 col-lg-4 mb-4">
+                            <a href="mern-stack.html" class="stack-card-link">
+                                <div class="stack-card h-100">
+                                    <div class="stack-icon">
+                                        <i class="fab fa-node-js fa-3x text-success"></i>
+                                        <i class="fab fa-react fa-3x text-info"></i>
+                                    </div>
+                                    <h5>MERN Stack</h5>
+                                    <p>MongoDB + Express + React + Node.js</p>
+                                    <div class="stack-hover">
+                                        <span>Learn more <i class="fas fa-arrow-right"></i></span>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="col-md-6 col-lg-4 mb-4">
+                            <a href="mean-stack.html" class="stack-card-link">
+                                <div class="stack-card h-100">
+                                    <div class="stack-icon">
+                                        <i class="fab fa-angular fa-3x text-danger"></i>
+                                        <i class="fab fa-node-js fa-3x text-success"></i>
+                                    </div>
+                                    <h5>MEAN Stack</h5>
+                                    <p>MongoDB + Express + Angular + Node.js</p>
+                                    <div class="stack-hover">
+                                        <span>Learn more <i class="fas fa-arrow-right"></i></span>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="col-md-6 col-lg-4 mb-4">
+                            <a href="lamp-stack.html" class="stack-card-link">
+                                <div class="stack-card h-100">
+                                    <div class="stack-icon">
+                                        <i class="fab fa-linux fa-3x text-dark"></i>
+                                        <i class="fab fa-php fa-3x text-primary"></i>
+                                    </div>
+                                    <h5>LAMP Stack</h5>
+                                    <p>Linux + Apache + MySQL + PHP</p>
+                                    <div class="stack-hover">
+                                        <span>Learn more <i class="fas fa-arrow-right"></i></span>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="col-md-6 col-lg-4 mb-4">
+                            <a href="jam-stack.html" class="stack-card-link">
+                                <div class="stack-card h-100">
+                                    <div class="stack-icon">
+                                        <i class="fab fa-js-square fa-3x text-warning"></i>
+                                        <i class="fas fa-code fa-3x text-info"></i>
+                                    </div>
+                                    <h5>JAM Stack</h5>
+                                    <p>JavaScript + APIs + Markup</p>
+                                    <div class="stack-hover">
+                                        <span>Learn more <i class="fas fa-arrow-right"></i></span>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="col-md-6 col-lg-4 mb-4">
+                            <a href="python-stack.html" class="stack-card-link">
+                                <div class="stack-card h-100">
+                                    <div class="stack-icon">
+                                        <i class="fab fa-python fa-3x text-primary"></i>
+                                        <i class="fas fa-database fa-3x text-secondary"></i>
+                                    </div>
+                                    <h5>Python Stack</h5>
+                                    <p>Python + Django + SQLite</p>
+                                    <div class="stack-hover">
+                                        <span>Learn more <i class="fas fa-arrow-right"></i></span>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Client-Server-Database Diagram -->
+        <section class="py-5">
+            <div class="row">
+                <div class="col-12">
+                    <h3 class="text-center mb-4">How Full Stack Applications Work</h3>
+                    <div class="architecture-diagram">
+                        <div class="client-section">
+                            <div class="client-box">
+                                <i class="fas fa-user fa-2x"></i>
+                                <h5>Client</h5>
+                                <p>Browser/User Interface</p>
+                            </div>
+                        </div>
+                        <div class="arrow-section">
+                            <i class="fas fa-arrow-right fa-2x"></i>
+                        </div>
+                        <div class="server-section">
+                            <div class="server-box">
+                                <i class="fas fa-server fa-2x"></i>
+                                <h5>Server</h5>
+                                <p>Backend Logic</p>
+                            </div>
+                        </div>
+                        <div class="arrow-section">
+                            <i class="fas fa-arrow-right fa-2x"></i>
+                        </div>
+                        <div class="database-section">
+                            <div class="database-box">
+                                <i class="fas fa-database fa-2x"></i>
+                                <h5>Database</h5>
+                                <p>Data Storage</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Why Full Stack Matters -->
+        <section class="py-5 bg-light">
+            <div class="row">
+                <div class="col-12">
+                    <h3 class="text-center mb-4">Why Full Stack Development Matters</h3>
+                    <div class="row g-4">
+                        <div class="col-md-4">
+                            <div class="card h-100">
+                                <div class="card-body text-center">
+                                    <i class="fas fa-code-branch fa-3x text-primary mb-3"></i>
+                                    <h5>End-to-End Understanding</h5>
+                                    <p>Full stack developers understand the complete application flow from front to back, leading to better architecture decisions and more efficient development.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card h-100">
+                                <div class="card-body text-center">
+                                    <i class="fas fa-tasks fa-3x text-success mb-3"></i>
+                                    <h5>Versatility</h5>
+                                    <p>Ability to work on different parts of an application makes full stack developers highly versatile and valuable team members.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card h-100">
+                                <div class="card-body text-center">
+                                    <i class="fas fa-rocket fa-3x text-warning mb-3"></i>
+                                    <h5>Faster Development</h5>
+                                    <p>With knowledge of both frontend and backend, full stack developers can build complete applications more efficiently.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+    <div class="container py-5">
+        <!-- Frontend Section -->
+        <section id="frontend" class="py-5">
+            <h2 class="text-center section-title">Frontend Technologies</h2>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card h-100">
+                        <div class="card-header bg-primary text-white">
+                            <h5 class="mb-0"><i class="fab fa-react me-2"></i>React</h5>
+                        </div>
+                        <div class="card-body">
+                            <p>A JavaScript library for building user interfaces, maintained by Facebook.</p>
+                            <ul class="list-unstyled">
+                                <li><i class="fas fa-check text-success me-2"></i>Component-based architecture</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Virtual DOM for better performance</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Rich ecosystem and community</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100">
+                        <div class="card-header bg-success text-white">
+                            <h5 class="mb-0"><i class="fab fa-vuejs me-2"></i>Vue.js</h5>
+                        </div>
+                        <div class="card-body">
+                            <p>Progressive JavaScript framework for building user interfaces.</p>
+                            <ul class="list-unstyled">
+                                <li><i class="fas fa-check text-success me-2"></i>Progressive framework</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Easy to learn and integrate</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Versatile and performant</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100">
+                        <div class="card-header bg-danger text-white">
+                            <h5 class="mb-0"><i class="fab fa-angular me-2"></i>Angular</h5>
+                        </div>
+                        <div class="card-body">
+                            <p>Platform for building mobile and desktop web applications.</p>
+                            <ul class="list-unstyled">
+                                <li><i class="fas fa-check text-success me-2"></i>Complete framework solution</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Two-way data binding</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Dependency injection</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Backend Section -->
+    <section id="backend" class="py-5 bg-light">
+        <div class="container">
+                <h2 class="text-center section-title">Backend Technologies</h2>
+                <div class="row g-4">
+                    <div class="col-md-6">
+                        <div class="card h-100">
+                            <div class="card-header bg-dark text-white">
+                                <h5 class="mb-0"><i class="fab fa-node-js me-2"></i>Node.js</h5>
+                            </div>
+                            <div class="card-body">
+                                <p>JavaScript runtime built on Chrome's V8 JavaScript engine.</p>
+                                <ul>
+                                    <li>Non-blocking I/O model</li>
+                                    <li>Perfect for data-intensive real-time applications</li>
+                                    <li>Large ecosystem of open source libraries</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card h-100">
+                            <div class="card-header bg-info text-white">
+                                <h5 class="mb-0"><i class="fab fa-python me-2"></i>Django</h5>
+                            </div>
+                            <div class="card-body">
+                                <p>High-level Python Web framework that encourages rapid development.</p>
+                                <ul>
+                                    <li>Batteries-included approach</li>
+                                    <li>Excellent documentation</li>
+                                    <li>Built-in admin interface</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Database Section -->
+        <section id="database" class="py-5">
+            <h2 class="text-center section-title">Database Technologies</h2>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card h-100">
+                        <div class="card-header bg-success text-white">
+                            <h5 class="mb-0"><i class="fas fa-database me-2"></i>MongoDB</h5>
+                        </div>
+                        <div class="card-body">
+                            <p>NoSQL database program using JSON-like documents.</p>
+                            <ul>
+                                <li>Schema-less design</li>
+                                <li>Horizontally scalable</li>
+                                <li>High performance</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100">
+                        <div class="card-header bg-primary text-white">
+                            <h5 class="mb-0"><i class="fas fa-table me-2"></i>PostgreSQL</h5>
+                        </div>
+                        <div class="card-body">
+                            <p>Powerful, open source object-relational database system.</p>
+                            <ul>
+                                <li>ACID compliant</li>
+                                <li>Extensible</li>
+                                <li>Advanced features</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100">
+                        <div class="card-header bg-warning text-dark">
+                            <h5 class="mb-0"><i class="fas fa-bolt me-2"></i>Redis</h5>
+                        </div>
+                        <div class="card-body">
+                            <p>In-memory data structure store, used as a database, cache, and message broker.</p>
+                            <ul>
+                                <li>Blazing fast</li>
+                                <li>Supports multiple data structures</li>
+                                <li>Pub/Sub messaging</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Career Path Section -->
+        <section class="py-5 bg-light">
+            <div class="container">
+                <h2 class="text-center section-title">Career Path</h2>
+                <div class="row">
+                    <div class="col-lg-10 mx-auto">
+                        <div class="career-path">
+                            <div class="path-item">
+                                <div class="path-icon bg-primary">
+                                    <i class="fas fa-laptop-code"></i>
+                                </div>
+                                <div class="path-content">
+                                    <h4><i class="fas fa-arrow-right text-primary me-2"></i>Frontend Developer</h4>
+                                    <p class="text-muted">
+                                        <i class="fas fa-check-circle text-success me-2"></i>Master HTML5, CSS3, and JavaScript (ES6+)
+                                        <br>
+                                        <i class="fas fa-check-circle text-success me-2"></i>Learn frontend frameworks like React, Vue, or Angular
+                                        <br>
+                                        <i class="fas fa-check-circle text-success me-2"></i>Focus on responsive design and UI/UX principles
+                                    </p>
+                                </div>
+                            </div>
+                            
+                            <div class="path-item">
+                                <div class="path-icon bg-success">
+                                    <i class="fas fa-server"></i>
+                                </div>
+                                <div class="path-content">
+                                    <h4><i class="fas fa-arrow-right text-success me-2"></i>Backend Developer</h4>
+                                    <p class="text-muted">
+                                        <i class="fas fa-check-circle text-success me-2"></i>Learn server-side programming (Node.js, Python, Java, etc.)
+                                        <br>
+                                        <i class="fas fa-check-circle text-success me-2"></i>Understand RESTful APIs and web services
+                                        <br>
+                                        <i class="fas fa-check-circle text-success me-2"></i>Work with databases (SQL and NoSQL)
+                                    </p>
+                                </div>
+                            </div>
+                            
+                            <div class="path-item">
+                                <div class="path-icon bg-warning">
+                                    <i class="fas fa-code-branch"></i>
+                                </div>
+                                <div class="path-content">
+                                    <h4><i class="fas fa-arrow-right text-warning me-2"></i>Full Stack Developer</h4>
+                                    <p class="text-muted">
+                                        <i class="fas fa-check-circle text-success me-2"></i>Integrate frontend and backend systems
+                                        <br>
+                                        <i class="fas fa-check-circle text-success me-2"></i>Understand complete application architecture
+                                        <br>
+                                        <i class="fas fa-check-circle text-success me-2"></i>Work with version control (Git) and deployment
+                                    </p>
+                                </div>
+                            </div>
+                            
+                            <div class="path-item">
+                                <div class="path-icon bg-info">
+                                    <i class="fas fa-cloud"></i>
+                                </div>
+                                <div class="path-content">
+                                    <h4><i class="fas fa-arrow-right text-info me-2"></i>DevOps Engineer</h4>
+                                    <p class="text-muted">
+                                        <i class="fas fa-check-circle text-success me-2"></i>Implement CI/CD pipelines
+                                        <br>
+                                        <i class="fas fa-check-circle text-success me-2"></i>Containerization with Docker and orchestration with Kubernetes
+                                        <br>
+                                        <i class="fas fa-check-circle text-success me-2"></i>Cloud platforms (AWS, Azure, GCP) and infrastructure as code
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <style>
+                .career-path {
+                    position: relative;
+                    padding-left: 50px;
+                }
+                .path-item {
+                    position: relative;
+                    padding: 20px 0;
+                    border-left: 2px solid #e9ecef;
+                    padding-left: 30px;
+                    margin-left: 20px;
+                }
+                .path-item:last-child {
+                    border-left: 2px solid transparent;
+                }
+                .path-icon {
+                    position: absolute;
+                    left: -35px;
+                    top: 25px;
+                    width: 50px;
+                    height: 50px;
+                    border-radius: 50%;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    color: white;
+                    font-size: 1.5rem;
+                    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+                    z-index: 1;
+                    transition: all 0.3s ease;
+                }
+                .path-item:hover .path-icon {
+                    transform: scale(1.1);
+                    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+                }
+                .path-content {
+                    background: white;
+                    padding: 20px;
+                    border-radius: 8px;
+                    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+                    transition: all 0.3s ease;
+                }
+                .path-item:hover .path-content {
+                    transform: translateX(10px);
+                    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+                }
+                .path-content h4 {
+                    color: #343a40;
+                    margin-bottom: 10px;
+                    display: flex;
+                    align-items: center;
+                }
+                .path-content p {
+                    margin-bottom: 0;
+                    line-height: 1.8;
+                }
+            </style>
+        </section>
+    </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-light py-4 mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>About This Portfolio</h5>
+                    <p>This section highlights my Full-Stack development projects, demonstrating my ability to build dynamic, responsive, and interactive web applications using modern front-end and back-end technologies.</p>
+                </div>
+                <div class="col-md-3">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="index.html" class="text-light">Home</a></li>
+                        <li><a href="fullstack.html" class="text-light">Full Stack</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h5>Connect</h5>
+                    <div class="social-links">
+                        <a href="https://github.com/dotankit" target="_blank" class="text-light me-2"><i class="fab fa-github fa-2x"></i></a>
+                        <a href="https://www.linkedin.com/in/ankit-bhattarai-1ba547346" target="_blank" class="text-light me-2"><i class="fab fa-linkedin fa-2x"></i></a>
+                        <a href="https://www.facebook.com/share/1AksfEpK6M/?mibextid=wwXIfr" target="_blank" class="text-light me-2"><i class="fab fa-facebook fa-2x"></i></a>
+                        <a href="https://www.instagram.com/ankitbhattarai10" target="_blank" class="text-light"><i class="fab fa-instagram fa-2x"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="bg-light">
+            <div class="text-center">
+                <p class="mb-0">&copy; 2025 Ankit Bhattarai. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" 
+            integrity="sha384-1BmE4kWBq78iYhFldvKuhfTAU6auU8tT94WrHftjDbrCEXSU1oBoqyl2QvZ6jIW3" 
+            crossorigin="anonymous"></script>
+
+    <!-- Custom JS -->
+    <script src="script.js" defer></script>
+    <script>
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    window.scrollTo({
+                        top: target.offsetTop - 70,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+        </div>
+    </section>
+</body>
+</html>
